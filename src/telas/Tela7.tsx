@@ -2,8 +2,7 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ToastAndroid } from "react-native";
 import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "../assets/firebase";
-
+import { auth } from "../../firebase";
 
 export default function Tela7({ navigation }: any) {
   const [email, setEmail] = useState("");
