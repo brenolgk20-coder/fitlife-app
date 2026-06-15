@@ -1,40 +1,46 @@
-// Tela4.tsx - Meu Progresso (Corrigido)
-import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
+import { FontAwesome5, MaterialCommunityIcons } from "@expo/vector-icons";
 
 export default function Tela4({ navigation }: any) {
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Meu Progresso</Text>
+    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       
-      <View style={styles.card}>
-        <Text style={styles.txt}>Massa Corporal: 78 kg</Text>
-      </View>
-      
-      <View style={styles.card}>
-        <Text style={styles.txt}>Percentual de Gordura: 14%</Text>
-      </View>
-      
-      <View style={styles.card}>
-        <Text style={styles.txt}>Meta Alcançada: 85%</Text>
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.botaoVoltar} onPress={() => navigation.goBack()}>
+          <FontAwesome5 name="arrow-left" size={20} color="#ffffff" />
+        </TouchableOpacity>
+        <Text style={styles.headerTitulo}>Meu Progresso</Text>
       </View>
 
-      {/* BOTÃO DIRECIONADO PARA A TELA DE DIETAS (TELA 5) */}
+     
+      <View style={styles.cardProgresso}>
+        <MaterialCommunityIcons name="trending-up" size={40} color="#7cb342" />
+        <Text style={styles.tituloMeta}>Meta de Peso Coletada</Text>
+        <Text style={styles.statusMeta}>Você eliminou 2.5 kg este mês! 🎉</Text>
+      </View>
+
+     
       <TouchableOpacity 
-        style={styles.botao} 
-        onPress={() => navigation.navigate('Tela5')}
+        style={styles.botaoDieta}
+        onPress={() => navigation.navigate("TelaDieta")}
       >
-        <Text style={styles.textoBotao}>Ver Dieta Relacionada</Text>
+        <MaterialCommunityIcons name="food-apple" size={24} color="#ffffff" style={{ marginRight: 10 }} />
+        <Text style={styles.textoBotaoDieta}>VER DIETA RELACIONADA</Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#ffffff', padding: 30, justifyContent: 'center' },
-  titulo: { fontSize: 26, fontWeight: 'bold', color: '#0d47a1', marginBottom: 30, textAlign: 'center' },
-  card: { backgroundColor: '#f1f8ff', padding: 15, borderRadius: 8, marginBottom: 15, borderWidth: 1, borderColor: '#d0e8ff' },
-  txt: { fontSize: 16, color: '#333', fontWeight: '500' },
-  botao: { backgroundColor: '#7cb342', padding: 15, borderRadius: 8, alignItems: 'center', marginTop: 20 },
-  textoBotao: { color: '#fff', fontSize: 18, fontWeight: 'bold' }
+  container: { flex: 1, backgroundColor: "#f8fafc" },
+  contentContainer: { paddingBottom: 30 },
+  header: { backgroundColor: "#005dc2", paddingTop: 50, paddingBottom: 25, paddingHorizontal: 20, flexDirection: "row", alignItems: "center" },
+  botaoVoltar: { marginRight: 15 },
+  headerTitulo: { fontSize: 24, fontWeight: "bold", color: "#ffffff" },
+  cardProgresso: { backgroundColor: "#ffffff", borderRadius: 8, padding: 20, margin: 20, alignItems: "center", elevation: 2 },
+  tituloMeta: { fontSize: 18, fontWeight: "bold", color: "#1e293b", marginTop: 10 },
+  statusMeta: { fontSize: 14, color: "#64748b", marginTop: 5, textAlign: "center" },
+  botaoDieta: { backgroundColor: "#0047ab", flexDirection: "row", height: 55, borderRadius: 8, justifyContent: "center", alignItems: "center", marginHorizontal: 20, marginTop: 10, elevation: 2 },
+  textoBotaoDieta: { color: "#ffffff", fontSize: 16, fontWeight: "bold" }
 });

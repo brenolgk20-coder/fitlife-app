@@ -1,10 +1,10 @@
-// Tela3.tsx - Ficha de Treinos com FlatList e Vetor
+
 import React from 'react';
 import { StyleSheet, Text, View, FlatList, TouchableOpacity, SafeAreaView } from 'react-native';
 
 export default function Tela3({ navigation }: any) {
   
-  // PASSO 2 / SLIDE 8: LISTAR COMPONENTES CONTIDOS EM UM VETOR
+
   const rotinaTreino = [
     { id: '1', exercicio: 'Agachamento Livre', series: '4x12', musculo: 'Pernas' },
     { id: '2', exercicio: 'Leg Press 45', series: '3x15', musculo: 'Pernas' },
@@ -21,7 +21,6 @@ export default function Tela3({ navigation }: any) {
     <SafeAreaView style={styles.container}>
       <Text style={styles.titulo}>Ficha de Treinos</Text>
 
-      {/* COMPONENTE FLATLIST EXIGIDO PELO PROFESSOR */}
       <FlatList
         data={rotinaTreino}
         keyExtractor={(item) => item.id}
